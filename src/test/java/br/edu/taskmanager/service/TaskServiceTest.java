@@ -1,7 +1,7 @@
 package br.edu.taskmanager.service;
 import static org.junit.jupiter.api.Assertions.*; import static org.mockito.Mockito.*;
 import br.edu.taskmanager.dto.TaskRequest; import br.edu.taskmanager.entity.*; import br.edu.taskmanager.exception.TaskNotFoundException; import br.edu.taskmanager.repository.TaskRepository;
-import java.util.Optional; import org.junit.jupiter.api.*; import org.mockito.*;
+import java.util.List; import java.util.Optional; import org.junit.jupiter.api.*; import org.mockito.*;
 class TaskServiceTest {
  @Mock TaskRepository repository; @InjectMocks TaskService service;
  @BeforeEach void setup(){MockitoAnnotations.openMocks(this);}
@@ -24,4 +24,39 @@ class TaskServiceTest {
   var result=service.update(1L,new TaskRequest("Tarefa válida","Descrição",TaskStatus.PENDING,TaskPriority.HIGH));
   // Assert
   assertEquals(TaskPriority.HIGH,result.priority());assertEquals(TaskPriority.HIGH,task.getPriority());}
+ @Test void shouldFilterByTitleAndStatusWhenBothAreInformed(){
+  // Arrange
+  Task task=new Task("Estudar Copilot","Laboratório",TaskStatus.PENDING,TaskPriority.HIGH);when(repository.findByTitleContainingIgnoreCaseAndStatus("copilot",TaskStatus.PENDING)).thenReturn(List.of(task));
+  // Act
+  var result=service.findAll("copilot",TaskStatus.PENDING);
+  // Assert
+  assertEquals(1,result.size());assertEquals("Estudar Copilot",result.get(0).title());verify(repository,never()).findAll();}
+ @Test void shouldFilterOnlyByTitleWhenStatusIsNotInformed(){
+  // Arrange
+  Task task=new Task("Estudar Copilot","Laboratório",TaskStatus.DONE,TaskPriority.LOW);when(repository.findByTitleContainingIgnoreCase("COPILOT")).thenReturn(List.of(task));
+  // Act
+  var result=service.findAll("COPILOT",null);
+  // Assert
+  assertEquals(1,result.size());assertEquals(TaskStatus.DONE,result.get(0).status());verify(repository).findByTitleContainingIgnoreCase("COPILOT");}
+ @Test void shouldFilterOnlyByStatusWhenTitleIsBlank(){
+  // Arrange
+  Task task=new Task("Revisar código","Descrição",TaskStatus.IN_PROGRESS,TaskPriority.MEDIUM);when(repository.findByStatus(TaskStatus.IN_PROGRESS)).thenReturn(List.of(task));
+  // Act
+  var result=service.findAll("   ",TaskStatus.IN_PROGRESS);
+  // Assert
+  assertEquals(1,result.size());assertEquals(TaskStatus.IN_PROGRESS,result.get(0).status());verify(repository,never()).findByTitleContainingIgnoreCaseAndStatus(any(),any());}
+ @Test void shouldReturnAllTasksWhenNoFilterIsInformed(){
+  // Arrange
+  when(repository.findAll()).thenReturn(List.of(new Task("Tarefa um","",TaskStatus.PENDING,TaskPriority.LOW),new Task("Tarefa dois","",TaskStatus.DONE,TaskPriority.HIGH)));
+  // Act
+  var result=service.findAll(null,null);
+  // Assert
+  assertEquals(2,result.size());verify(repository).findAll();}
+ @Test void shouldTrimTitleBeforeSearching(){
+  // Arrange
+  when(repository.findByTitleContainingIgnoreCase("copilot")).thenReturn(List.of());
+  // Act
+  var result=service.findAll("  copilot  ",null);
+  // Assert
+  assertTrue(result.isEmpty());verify(repository).findByTitleContainingIgnoreCase("copilot");}
 }

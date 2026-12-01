@@ -3,6 +3,11 @@
 ## Integrantes
 - Carlos Alberto Soares de Oliveira Junior
 
+## Entrega
+- Repositório: https://github.com/junior089/task-manager-copilot-java
+- Branch: `aluno/carlos-alberto`
+- Pull Request: https://github.com/junior089/task-manager-copilot-java/pull/1
+
 ## Prompts utilizados
 1. Contexto:
    `Leia AGENTS.md e .github/copilot-instructions.md. Não altere arquivos. Explique a arquitetura do projeto, as regras de domínio e quando cada Skill deve ser usada.`

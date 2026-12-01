@@ -1,8 +1,7 @@
 # Relatório da atividade
 
 ## Integrantes
-- (preencher)
-- (preencher)
+- Carlos Alberto Soares de Oliveira Junior
 
 ## Prompts utilizados
 1. Contexto:
@@ -104,4 +103,4 @@ Frontend testado no navegador: criar, listar, editar (status e prioridade), excl
 - Implementar em etapas pequenas e rodar `mvn test` a cada etapa mostra cedo o que quebrou (por exemplo, os testes antigos ao mudar o construtor de `Task`).
 - Na depuração, separar diagnóstico de correção leva à causa raiz em vez de mudanças aleatórias.
 - O code review sobre o `git diff` encontrou um detalhe de padronização de erro que os testes não pegavam.
-- A responsabilidade pelo resultado continua sendo da dupla: todo diff foi lido antes do commit.
+- A responsabilidade pelo resultado continua sendo minha: todo diff foi lido antes do commit.
